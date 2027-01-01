@@ -1,4 +1,4 @@
-# lmac: Low-memory Biological Connectivity Analysis
+# lmac: Low-memory Analysis of Connectivity
 
 This software provides an implementation of connectivity analysis suitable for use in a memory-constrained environment (such as a Wasm/browser or high-throughput applications),
 using a geometric multigrid conjugate gradient solver.
