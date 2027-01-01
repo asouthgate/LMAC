@@ -1,11 +1,11 @@
 # JavaScript API
 
 This directory contains code for the JavaScript API for the
-scientific `mini-connectivity` code.
+scientific `lmac` code.
 
 ## Build
 
-See the repository [build instructions](../README.md#build).
+Run `make worker-sources` from the repository root to generate the Wasm bindings and JavaScript worker bundle. See the repository [build instructions](../README.md#build).
 
 ## Pipeline usage
 

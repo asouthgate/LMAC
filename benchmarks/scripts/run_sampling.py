@@ -17,7 +17,7 @@ def main():
     repository = Path(__file__).resolve().parent.parent.parent
     scenario = repository / "benchmarks/scenarios/point_lights"
     inputs = scenario / "sampling-inputs"
-    cli = repository / "bin/mini-connectivity"
+    cli = repository / "bin/lmac"
 
     print("Running sampling benchmark with the following parameters:")
     print(f"  Scenario directory: {scenario}")

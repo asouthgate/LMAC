@@ -1,4 +1,4 @@
-//! mini-connectivity: Low-memory Biological Connectivity Analysis.
+//! lmac: Low-memory Biological Connectivity Analysis.
 //!
 //! Raster-based connectivity analysis for native Rust and WebAssembly.
 //!
@@ -26,7 +26,7 @@
 //! Use the module APIs for Rust inputs and structured results. For example:
 //!
 //! ```
-//! use mini_connectivity::current::{solve_raster_sources_mg_stencil, GroundMode};
+//! use lmac::current::{solve_raster_sources_mg_stencil, GroundMode};
 //!
 //! let (nrows, ncols) = (32, 32);
 //! let resistance = vec![1.0_f64; nrows * ncols];
@@ -62,7 +62,7 @@
 //! [`roost`] provides acoustic-detector-based roost estimation. The `bin` Cargo
 //! feature enables native command-line tools and raster file I/O dependencies;
 //! `instrumentation-profile` enables solver memory instrumentation. The
-//! `developer` feature enables the `mini-connectivity-profile` executable and its dependencies.
+//! `developer` feature enables the `lmac-profile` executable and its dependencies.
 
 pub mod current;
 pub mod pipeline;

@@ -2,7 +2,7 @@ mod arguments;
 mod current;
 mod pipeline;
 
-use mini_connectivity::raster::io::{write_raster_png, PngScale};
+use lmac::raster::io::{write_raster_png, PngScale};
 use std::path::PathBuf;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;

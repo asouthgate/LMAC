@@ -2,13 +2,13 @@
 
 use clap::{value_parser, Arg, ArgAction, Command};
 use gdal::raster::GdalType;
-use mini_connectivity::linalg::{
+use lmac::linalg::{
     multigrid::MgOptions,
     real::{scalar, Real},
 };
-use mini_connectivity::memory::{take_profile, InstrumentationProfile};
-use mini_connectivity::raster::io::{read_raster_typed, require_aligned, Raster};
-use mini_connectivity::solve::{self, AnnotatedOutput, GroundMode, RasterOutput};
+use lmac::memory::{take_profile, InstrumentationProfile};
+use lmac::raster::io::{read_raster_typed, require_aligned, Raster};
+use lmac::solve::{self, AnnotatedOutput, GroundMode, RasterOutput};
 use serde::Serialize;
 use std::{io, path::PathBuf};
 
@@ -36,7 +36,7 @@ fn raster_argument(name: &'static str, description: &'static str) -> Arg {
 }
 
 fn command() -> Command {
-    Command::new("mini-connectivity-profile")
+    Command::new("lmac-profile")
         .about("Profile one connectivity solve on aligned ASC or GeoTIFF rasters")
         .arg(raster_argument("resistance", "Resistance raster"))
         .arg(raster_argument("source", "Current source raster"))
@@ -209,7 +209,7 @@ mod tests {
     #[test]
     fn input_paths_and_diagnostic_flags_are_explicit() {
         let arguments = [
-            "mini-connectivity-profile",
+            "lmac-profile",
             "--resistance",
             "resistance.asc",
             "--source",

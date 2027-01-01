@@ -18,7 +18,7 @@ CIRCUITSCAPE_OUTPUT="$work_dir/results.out" CIRCUITSCAPE_HABITAT="$chudleigh_inp
   ' tests/cs.ini > "$work_dir/cs.ini"
 julia --startup-file=no -e 'using Circuitscape; Circuitscape.compute(ARGS[1])' "$work_dir/cs.ini"
 
-bin/mini-connectivity current \
+bin/lmac current \
   --resistance "$chudleigh_inputs/resistance_500.asc" \
   --source example/public/geodata/source_500.asc \
   --ground example/public/geodata/ground_500.asc \

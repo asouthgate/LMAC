@@ -1,8 +1,8 @@
 use geojson::{FeatureCollection, GeoJson};
-use mini_connectivity::pipeline::{self, ExecutionOptions, Grid, OutputLayer, PipelineData};
-use mini_connectivity::raster::downsample_raster;
-use mini_connectivity::raster::io::{parse_asc, write_raster, AscGrid, RasterGrid};
-use mini_connectivity::raster::rasterize::{rasterize_values, GeoTransform};
+use lmac::pipeline::{self, ExecutionOptions, Grid, OutputLayer, PipelineData};
+use lmac::raster::downsample_raster;
+use lmac::raster::io::{parse_asc, write_raster, AscGrid, RasterGrid};
+use lmac::raster::rasterize::{rasterize_values, GeoTransform};
 use std::{
     env, fs,
     path::{Path, PathBuf},

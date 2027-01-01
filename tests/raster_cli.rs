@@ -1,7 +1,7 @@
 #![cfg(feature = "bin")]
 
 use gdal::spatial_ref::SpatialRef;
-use mini_connectivity::raster::io::{read_raster, write_raster, RasterGrid};
+use lmac::raster::io::{read_raster, write_raster, RasterGrid};
 use serde_json::json;
 use std::{fs, path::PathBuf, process::Command};
 
@@ -9,7 +9,7 @@ struct TestDir(PathBuf);
 impl TestDir {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "lmc-raster-cli-{}-{}",
+            "lmac-raster-cli-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -33,7 +33,7 @@ fn png_rejects_the_input_as_output_and_can_replace_an_existing_png() {
     let raster = b"ncols 2\nnrows 2\nxllcorner 0\nyllcorner 0\ncellsize 1\nNODATA_value -9999\n1 2\n3 4\n";
     fs::write(&input, raster).unwrap();
     let convert = |output: &std::path::Path| {
-        Command::new(env!("CARGO_BIN_EXE_mini-connectivity"))
+        Command::new(env!("CARGO_BIN_EXE_lmac"))
             .args(["png", "-i"])
             .arg(&input)
             .arg("-o")
@@ -97,7 +97,7 @@ fn resistance_output_flows_directly_into_all_current_solver_modes() {
     });
     fs::create_dir(dir.0.join("models")).unwrap();
     fs::write(dir.0.join("models/model.json"), model.to_string()).unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_mini-connectivity"))
+    let output = Command::new(env!("CARGO_BIN_EXE_lmac"))
         .arg("resistance")
         .current_dir(&dir.0)
         .args([
@@ -133,7 +133,7 @@ fn resistance_output_flows_directly_into_all_current_solver_modes() {
         let mut outputs = Vec::new();
         for extension in ["tif", "asc"] {
             let result_file = format!("current-{precision}-{explicit}.{extension}");
-            let mut command = Command::new(env!("CARGO_BIN_EXE_mini-connectivity"));
+            let mut command = Command::new(env!("CARGO_BIN_EXE_lmac"));
             command.arg("current");
             command.current_dir(&dir.0).args([
                 "--resistance",
@@ -182,14 +182,14 @@ fn resistance_output_flows_directly_into_all_current_solver_modes() {
         }
     }
     // Full mode with one sample must match solving its resistance output directly.
-    let full = Command::new(env!("CARGO_BIN_EXE_mini-connectivity"))
+    let full = Command::new(env!("CARGO_BIN_EXE_lmac"))
         .current_dir(&dir.0)
         .args(["full", "--model", "models/model.json", "--base", "resistance.tif",
             "--source", "source.tif", "--ground", "ground.tif", "--output-dir", "full"])
         .output().unwrap();
     assert!(full.status.success(), "{}", String::from_utf8_lossy(&full.stderr));
     assert!(full.stderr.is_empty());
-    let direct = Command::new(env!("CARGO_BIN_EXE_mini-connectivity"))
+    let direct = Command::new(env!("CARGO_BIN_EXE_lmac"))
         .current_dir(&dir.0)
         .args(["current", "--resistance", "full/total_resistance.tif", "--source", "source.tif",
             "--ground", "ground.tif", "--output", "direct.tif"])
@@ -205,7 +205,7 @@ fn resistance_output_flows_directly_into_all_current_solver_modes() {
     let mut shifted = grid.clone();
     shifted.affine[0] += 1.0;
     write_raster(&dir.0.join("shifted.tif"), &shifted, &ground).unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_mini-connectivity"))
+    let output = Command::new(env!("CARGO_BIN_EXE_lmac"))
         .arg("current")
         .current_dir(&dir.0)
         .args([
@@ -247,7 +247,7 @@ fn sampled_resistance_and_current_are_accumulated_and_optionally_saved() {
         },"output":"nodes.resistance"});
     std::fs::write(dir.0.join("model.json"),model.to_string()).unwrap();
     let run = |mode: &str, directory: &str, save: bool, all_layers: bool, threads: usize| {
-        let mut command=Command::new(env!("CARGO_BIN_EXE_mini-connectivity"));
+        let mut command=Command::new(env!("CARGO_BIN_EXE_lmac"));
         command.arg(mode).arg("--model").arg(dir.0.join("model.json"))
             .arg("--data").arg(dir.0.join("data.tif"))
             .arg("--output-dir").arg(dir.0.join(directory))

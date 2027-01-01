@@ -11,7 +11,7 @@ struct TestModel {
 impl TestModel {
     fn new(input_name: &str) -> Self {
         let directory = std::env::temp_dir().join(format!(
-            "lmc-arguments-{}-{}",
+            "lmac-arguments-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -50,7 +50,7 @@ fn parse(values: &[&str]) -> Result<SubcommandArguments, clap::Error> {
 fn input_flags_come_from_the_model_regardless_of_argument_order() {
     let model = TestModel::new("canopy_height");
     let subcommand_arguments = parse(&[
-        "mini-connectivity",
+        "lmac",
         "resistance",
         "--canopy_height",
         "height.tif",
@@ -73,7 +73,7 @@ fn input_flags_come_from_the_model_regardless_of_argument_order() {
 
     let model_option = format!("--model={}", model.path);
     assert!(parse(&[
-        "mini-connectivity",
+        "lmac",
         "resistance",
         &model_option,
         "--canopy_height",
@@ -88,7 +88,7 @@ fn input_flags_come_from_the_model_regardless_of_argument_order() {
         vec!["--all-layers", "--all-layers"],
     ] {
         let mut values = vec![
-            "mini-connectivity",
+            "lmac",
             "resistance",
             "--model",
             &model.path,
@@ -101,7 +101,7 @@ fn input_flags_come_from_the_model_regardless_of_argument_order() {
         assert!(parse(&values).is_err());
     }
     let error = parse(&[
-        "mini-connectivity",
+        "lmac",
         "resistance",
         "--model",
         &model.path,
@@ -116,13 +116,13 @@ fn input_flags_come_from_the_model_regardless_of_argument_order() {
 
 #[test]
 fn help_lists_commands_and_model_specific_inputs() {
-    let error = parse(&["mini-connectivity", "--help"]).err().unwrap();
+    let error = parse(&["lmac", "--help"]).err().unwrap();
     assert_eq!(error.kind(), ErrorKind::DisplayHelp);
     for command in ["resistance", "current", "full"] {
         assert!(error.to_string().contains(command));
     }
     let model = TestModel::new("habitat");
-    let error = parse(&["mini-connectivity", "full", "--model", &model.path, "--help"])
+    let error = parse(&["lmac", "full", "--model", &model.path, "--help"])
         .err()
         .unwrap();
     assert_eq!(error.kind(), ErrorKind::DisplayHelp);
@@ -131,7 +131,7 @@ fn help_lists_commands_and_model_specific_inputs() {
     assert!(error.to_string().contains("--ground"));
     assert!(error.to_string().contains("--threads"));
     assert_eq!(
-        parse(&["mini-connectivity", "current", "--help"]).err().unwrap().kind(),
+        parse(&["lmac", "current", "--help"]).err().unwrap().kind(),
         ErrorKind::DisplayHelp
     );
 }
@@ -140,7 +140,7 @@ fn help_lists_commands_and_model_specific_inputs() {
 fn full_requires_both_current_inputs_and_supports_one_or_many_samples() {
     let model = TestModel::new("base");
     let mut values = vec![
-        "mini-connectivity",
+        "lmac",
         "full",
         "--model",
         &model.path,
@@ -187,21 +187,21 @@ fn full_requires_both_current_inputs_and_supports_one_or_many_samples() {
 fn reserved_input_names_are_checked_for_the_selected_mode() {
     let model = TestModel::new("threads");
     assert_eq!(
-        parse(&["mini-connectivity", "resistance", "--model", &model.path, "--help"])
+        parse(&["lmac", "resistance", "--model", &model.path, "--help"])
             .err()
             .unwrap()
             .kind(),
         ErrorKind::ArgumentConflict
     );
     let model = TestModel::new("output-dir");
-    let error = parse(&["mini-connectivity", "resistance", "--model", &model.path, "--help"])
+    let error = parse(&["lmac", "resistance", "--model", &model.path, "--help"])
         .err()
         .unwrap();
     assert_eq!(error.kind(), ErrorKind::ArgumentConflict);
     assert!(error.to_string().contains("conflicts"));
     let model = TestModel::new("source");
     assert!(parse(&[
-        "mini-connectivity",
+        "lmac",
         "resistance",
         "--model",
         &model.path,
@@ -212,7 +212,7 @@ fn reserved_input_names_are_checked_for_the_selected_mode() {
     ])
     .is_ok());
     assert_eq!(
-        parse(&["mini-connectivity", "full", "--model", &model.path, "--help"])
+        parse(&["lmac", "full", "--model", &model.path, "--help"])
             .err()
             .unwrap()
             .kind(),
@@ -228,7 +228,7 @@ fn current_options_are_typed_and_preserve_solver_defaults() {
         ("mixed", f64::from(1e-3_f32)),
     ] {
         let SubcommandArguments::Current(arguments) = parse(&[
-            "mini-connectivity",
+            "lmac",
             "current",
             "--resistance",
             "resistance.tif",
@@ -250,7 +250,7 @@ fn current_options_are_typed_and_preserve_solver_defaults() {
         assert_eq!(arguments.multigrid.l1nu, Some(5));
     }
     let base = [
-        "mini-connectivity",
+        "lmac",
         "current",
         "--resistance",
         "resistance.tif",
@@ -278,7 +278,7 @@ fn current_options_are_typed_and_preserve_solver_defaults() {
 fn invalid_sampling_options_are_rejected() {
     let model = TestModel::new("base");
     let base = [
-        "mini-connectivity",
+        "lmac",
         "resistance",
         "--model",
         &model.path,
@@ -307,7 +307,7 @@ fn resistance_accepts_both_thread_flag_spellings_without_sampling() {
     let model = TestModel::new("base");
     for flag in ["--threads", "-t"] {
         let SubcommandArguments::Resistance(arguments) = parse(&[
-            "mini-connectivity",
+            "lmac",
             "resistance",
             "--model",
             &model.path,

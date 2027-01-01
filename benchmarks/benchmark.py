@@ -17,7 +17,7 @@ def record_residuals(chudleigh, solver, precision, trace_path):
     """Save a native solver trace, including completed solves that miss tolerance."""
     with trace_path.open("w") as trace:
         result = run([
-            "target/release/mini-connectivity-profile",
+            "target/release/lmac-profile",
             "--resistance", chudleigh / "resistance_2000.asc",
             "--source", GEODATA / "source_2000.asc",
             "--ground", GEODATA / "ground_2000.asc",
@@ -41,7 +41,7 @@ def record_memory_profile(chudleigh, solver, profile_path):
     with profile_path.open("w") as profile:
         run([
             "cargo", "run", "--profile", "release-prof", "--features", "developer",
-            "--bin", "mini-connectivity-profile", "--",
+            "--bin", "lmac-profile", "--",
             "--resistance", chudleigh / "resistance_500.asc",
             "--source", GEODATA / "source_500.asc",
             "--ground", GEODATA / "ground_500.asc",
@@ -86,7 +86,7 @@ def main():
     run(["bash", SCRIPTS / "run-paper-current-comparison.sh", figures], check=True)
 
     run(["cargo", "build", "--release", "--features", "developer",
-         "--bin", "mini-connectivity-profile"], check=True)
+         "--bin", "lmac-profile"], check=True)
     explicit_trace = results / "chudleigh-explicit.log"
     lowmem_trace = results / "chudleigh-lowmem.log"
     mixed_trace = results / "chudleigh-mixed.log"

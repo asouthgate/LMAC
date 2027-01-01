@@ -12,7 +12,7 @@ SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 REPOSITORY_ROOT = SCRIPT_DIRECTORY.parent.parent
 SCENARIOS_DIRECTORY = Path("benchmarks/scenarios")
 REPETITIONS = 5
-CLI = "bin/mini-connectivity"
+CLI = "bin/lmac"
 
 
 def write_circuitscape_config(template, config, output):

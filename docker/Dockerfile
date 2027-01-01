@@ -7,7 +7,7 @@ RUN apt-get update \
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
 COPY src/ src/
-RUN cargo build --locked --release --features bin --bin mini-connectivity
+RUN cargo build --locked --release --features bin --bin lmac
 
 FROM debian:bookworm-slim
 
@@ -15,6 +15,6 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgdal32 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /build/target/release/mini-connectivity /usr/local/bin/mini-connectivity
+COPY --from=build /build/target/release/lmac /usr/local/bin/lmac
 WORKDIR /data
-ENTRYPOINT ["mini-connectivity"]
+ENTRYPOINT ["lmac"]

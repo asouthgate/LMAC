@@ -1,17 +1,17 @@
 //! Command-line entry point for bat roost location estimation.
 
-use mini_connectivity::roost::io::{aggregate_with_warnings, count_calls, read_detectors, read_sunset};
-use mini_connectivity::roost::compute_error_surface;
+use lmac::roost::io::{aggregate_with_warnings, count_calls, read_detectors, read_sunset};
+use lmac::roost::compute_error_surface;
 
 fn read_to_string(path: &str) -> Result<String, String> {
     std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))
 }
 
 const USAGE: &str = "\
-mini-connectivity-roost: estimate a bat roost location from call data
+lmac-roost: estimate a bat roost location from call data
 
 USAGE:
-    mini-connectivity-roost --detectors <detectors.csv> --master <master.csv> [OPTIONS]
+    lmac-roost --detectors <detectors.csv> --master <master.csv> [OPTIONS]
 
 OPTIONS:
     --detectors <path>       Path to *_detectors.csv (required)

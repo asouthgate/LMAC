@@ -252,7 +252,7 @@ mod raster_file_tests {
 
     fn path(extension: &str) -> std::path::PathBuf {
         std::env::temp_dir().join(format!(
-            "lmc-raster-{}-{}.{}",
+            "lmac-raster-{}-{}.{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

@@ -1,4 +1,4 @@
-import { parseAsc } from 'mini-connectivity';
+import { parseAsc } from 'lmac';
 
 const GEO_BASE = '/geodata';
 
