@@ -1,5 +1,5 @@
 use super::Result;
-use mini_connectivity::{pipeline::ExecutionOptions, raster::io::PngScale};
+use lmac::{pipeline::ExecutionOptions, raster::io::PngScale};
 use std::{
     collections::HashMap,
     io::{self, Write},
@@ -23,7 +23,7 @@ pub(super) fn execute(arguments: PipelineArguments) -> Result<()> {
         eprintln!("Evaluating pipeline");
     }
     let mut sample_progress_displayed = false;
-    let execution_result = mini_connectivity::pipeline::files::execute_pipeline_from_files(
+    let execution_result = lmac::pipeline::files::execute_pipeline_from_files(
         &arguments.pipeline_json,
         &arguments.input_paths,
         &arguments.output_directory,

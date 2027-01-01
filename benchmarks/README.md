@@ -7,7 +7,7 @@ See the [paper](../docs/paper) for benchmark details and the [data sources](../d
 From the repository root, build the image containing Rust, wasm-pack, Node.js, the Python plotting dependencies, Julia, and Circuitscape 6.1.0.
 
 ```sh
-docker build -t mini-connectivity-benchmarks -f docker/Dockerfile.benchmarks docker
+docker build -t lmac-benchmarks -f docker/Dockerfile.benchmarks docker
 ```
 
 Run the benchmarks from your checkout root and pass `--output-dir PATH`. Choose a directory inside the checkout so the results are available on the host. The runner creates that directory, builds the native CLI and profiling executable, and prepares the scenario inputs.
@@ -15,20 +15,20 @@ Run the benchmarks from your checkout root and pass `--output-dir PATH`. Choose 
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" \
   --volume "$PWD:$PWD" --workdir "$PWD" \
-  mini-connectivity-benchmarks ./benchmarks/benchmark.sh --output-dir benchmark-output
+  lmac-benchmarks ./benchmarks/benchmark.sh --output-dir benchmark-output
 ```
 
 ## Optional browser benchmark
 
 Pass `--benchmark-csv PATH` to also generate `docs/paper/figures/benchmarking.png` from a browser export and the Chudleigh residual traces. Manual preparation of this file is required because the benchmarking is run directly in the browser.
 
-To get the CSV, start the browser example in Docker. This builds the Wasm library, prepares the browser inputs, and installs the example dependencies. The example uses the `mini-connectivity` version pinned in its package files.
+To get the CSV, start the browser example in Docker. This builds the Wasm library and worker bundle, prepares the browser inputs, and installs the example dependencies. The example uses the local `lmac` package from `../lib`.
 
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" \
   --volume "$PWD:$PWD" --workdir "$PWD" --publish 127.0.0.1:8080:8080 \
-  mini-connectivity-benchmarks bash -c \
-  'make build bench-inputs && npm ci --prefix example && npm run dev --prefix example -- --host 0.0.0.0 --strictPort'
+  lmac-benchmarks bash -c \
+  'make worker-sources bench-inputs && npm ci --prefix example && npm run dev --prefix example -- --host 0.0.0.0 --strictPort'
 ```
 
 Open [the solver benchmark](http://localhost:8080/benchmark), make sure to navigate to the `solver-benchmark` tab. Enter the number of repetitions. Then, click **Run**, wait for it to finish, and click **Download CSV**. Stop the server and save or move the downloaded file to the checkout root as `benchmark.csv`.
@@ -36,7 +36,7 @@ Open [the solver benchmark](http://localhost:8080/benchmark), make sure to navig
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" \
   --volume "$PWD:$PWD" --workdir "$PWD" \
-  mini-connectivity-benchmarks ./benchmarks/benchmark.sh \
+  lmac-benchmarks ./benchmarks/benchmark.sh \
   --output-dir benchmark-output --benchmark-csv benchmark.csv
 ```
 

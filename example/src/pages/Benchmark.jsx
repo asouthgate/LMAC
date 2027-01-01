@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { downsampleRaster, upsampleRaster } from 'mini-connectivity';
+import { downsampleRaster, upsampleRaster } from 'lmac';
 import { StatusBar } from '../components/StatusBar';
 import { downloadCSV } from '../stats';
 import { loadExampleData } from '../data';

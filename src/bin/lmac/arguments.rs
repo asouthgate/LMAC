@@ -1,6 +1,6 @@
 use super::{current::CurrentArguments, pipeline::PipelineArguments, SubcommandArguments};
 use clap::{error::ErrorKind, value_parser, Arg, ArgAction, ArgMatches, Command};
-use mini_connectivity::{
+use lmac::{
     linalg::{multigrid::MgOptions, real::Real},
     pipeline::{files::input_names, ExecutionOptions},
     raster::io::PngScale,
@@ -302,7 +302,7 @@ fn build_cli(mode: Option<&str>, names: &[String]) -> Result<Command, clap::Erro
         &[]
     };
     let full_inputs = if mode == Some("full") { names } else { &[] };
-    Ok(Command::new("mini-connectivity")
+    Ok(Command::new("lmac")
         .version(env!("CARGO_PKG_VERSION"))
         .about("Calculate and visualise resistance and current maps")
         .subcommand_required(true)

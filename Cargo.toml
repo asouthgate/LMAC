@@ -1,13 +1,14 @@
 [package]
-name = "mini-connectivity"
+name = "lmac"
 version = "0.3.4"
 edition = "2021"
 description = "Low-memory Biological Connectivity Analysis"
+repository = "https://github.com/asouthgate/lmac"
 license-file = "COPYING.md"
 include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/COPYING.md", "/example/horseshoe-bat-model.json"]
 
 [lib]
-name = "mini_connectivity"
+name = "lmac"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
@@ -35,18 +36,18 @@ developer = ["bin", "instrumentation-profile"]
 wasm-threads = ["dep:rayon"]
 
 [[bin]]
-name = "mini-connectivity"
-path = "src/bin/mini-connectivity/main.rs"
+name = "lmac"
+path = "src/bin/lmac/main.rs"
 required-features = ["bin"]
 
 [[bin]]
-name = "mini-connectivity-profile"
-path = "src/bin/lmc-profile.rs"
+name = "lmac-profile"
+path = "src/bin/lmac-profile.rs"
 required-features = ["developer"]
 
 [[bin]]
-name = "mini-connectivity-roost"
-path = "src/bin/lmc-roost.rs"
+name = "lmac-roost"
+path = "src/bin/lmac-roost.rs"
 required-features = ["bin"]
 
 [[example]]

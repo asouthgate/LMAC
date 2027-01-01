@@ -1,4 +1,4 @@
-# mini-connectivity: Low-memory Biological Connectivity Analysis
+# lmac: Low-memory Analysis of Connectivity
 
 This software provides an implementation of connectivity analysis suitable for use in a memory-constrained environment (such as a Wasm/browser or high-throughput applications),
 using a geometric multigrid conjugate gradient solver.
@@ -14,12 +14,12 @@ To build and use the command-line application:
 make cli
 ```
 
-Use `mini-connectivity resistance` to generate a resistance raster,
-`mini-connectivity current` to solve an existing
-resistance raster, or `mini-connectivity full` to generate resistance and solve current in one run.
-See `mini-connectivity --help` and `mini-connectivity <command> --help` for options.
+Use `lmac resistance` to generate a resistance raster,
+`lmac current` to solve an existing
+resistance raster, or `lmac full` to generate resistance and solve current in one run.
+See `lmac --help` and `lmac <command> --help` for options.
 
-To run the `mini-connectivity current` solver on the Chudleigh example,
+To run the `lmac current` solver on the Chudleigh example,
 first prepare the benchmarking example input rasters with `make bench`.
 
 ```sh
@@ -29,7 +29,7 @@ make bench
 Then, run:
 
 ```sh
-./bin/mini-connectivity current \
+./bin/lmac current \
   --resistance benchmarks/results/chudleigh/resistance_500.asc \
   --source example/public/geodata/source_500.asc \
   --ground example/public/geodata/ground_500.asc \
@@ -41,13 +41,13 @@ To visualise a result, convert an ASCII raster or GeoTIFF to PNG. The default
 uses 100 quantile colour classes. Set `--quantile` to choose a different count:
 
 ```sh
-./bin/mini-connectivity png --quantile 50 -i current.asc -o current.png
+./bin/lmac png --quantile 50 -i current.asc -o current.png
 ```
 
 For logarithmic scaling, use `--log1p`:
 
 ```sh
-./bin/mini-connectivity png --log1p -i current.asc -o current-log.png
+./bin/lmac png --log1p -i current.asc -o current-log.png
 ```
 
 To run a resistance pipeline, see the [the Greater Horseshoe example](example/horseshoe-bat-model.json). 
@@ -55,7 +55,7 @@ We use a simple DAG system to define configurable process pipelines specified vi
 See [Resistance pipeline JSON specification](docs/pipeline-json-spec.md) for an example.
 
 ```sh
-./bin/mini-connectivity resistance \
+./bin/lmac resistance \
   --threads 4 \
   --model example/horseshoe-bat-model.json \
   --dtm example/data/resistance/dtm.tif \
@@ -70,12 +70,12 @@ See [Resistance pipeline JSON specification](docs/pipeline-json-spec.md) for an 
   --output-dir results/
 ```
 
-See `mini-connectivity resistance --help` for command-line flags.
+See `lmac resistance --help` for command-line flags.
 
-To run the `mini-connectivity current` solver on the outputted resistance map in low-memory mixed-precision mode:
+To run the `lmac current` solver on the outputted resistance map in low-memory mixed-precision mode:
 
 ```sh
-./bin/mini-connectivity current \
+./bin/lmac current \
   --resistance results/total_resistance.tif \
   --source example/data/resistance/source.tif \
   --ground example/data/resistance/ground.tif \
@@ -83,7 +83,7 @@ To run the `mini-connectivity current` solver on the outputted resistance map in
   --output current.tif
 ```
 
-See `mini-connectivity current --help` for command-line flags.
+See `lmac current --help` for command-line flags.
 
 ### Sampling resistance and current
 
@@ -133,7 +133,7 @@ Run five samples, calculating current from each resistance map and
 saving every sample:
 
 ```sh
-./bin/mini-connectivity full \
+./bin/lmac full \
   --threads 4 \
   --model sampled-model.json \
   --dtm example/data/resistance/dtm.tif \
@@ -156,7 +156,7 @@ For the same five samples and summary maps without saving individual samples,
 use the same seed and omit `--save-samples`:
 
 ```sh
-./bin/mini-connectivity full \
+./bin/lmac full \
   --threads 4 \
   --model sampled-model.json \
   --dtm example/data/resistance/dtm.tif \
@@ -179,17 +179,17 @@ The second run avoids storing individual maps on disk, accumulating pipeline res
 
 - CLI and library: [Rust](https://rustup.rs)
 - CLI GIS input/output: GDAL development libraries and `pkg-config` (e.g. `sudo apt install libgdal-dev pkg-config` on Debian/Ubuntu).
-- Wasm integration: [wasm-pack](https://rustwasm.github.io/wasm-pack/installer/) and the nightly Rust toolchain pinned in the Makefile, with `rust-src` and the `wasm32-unknown-unknown` target. `make build` generates both single-threaded and threaded Wasm artifacts.
+- Wasm integration: [wasm-pack](https://rustwasm.github.io/wasm-pack/installer/) and the nightly Rust toolchain pinned in the Makefile, with `rust-src` and the `wasm32-unknown-unknown` target. `make build` generates both single-threaded and threaded Wasm artifacts. `make worker-sources` also generates the JavaScript worker bundle required by the example.
 - Browser example: [Node.js](https://nodejs.org)
 
 ## Build
 
 This repository contains both a Rust library, CLI utilities, examples, and benchmarking and evaluation codes.
 
-To build the entire project with `make`: 
+To build the Wasm bindings and JavaScript worker sources:
 
 ```
-make build
+make worker-sources
 ```
 
 To build the CLI utiliies:
@@ -198,7 +198,7 @@ To build the CLI utiliies:
 make cli
 ```
 
-To also build the scenario/benchmark extras (the `mini-connectivity` executable and
+To also build the scenario/benchmark extras (the `lmac` executable and
 the prepared scenario rasters), run:
 
 ```
@@ -210,12 +210,12 @@ make bench
 With Docker installed, build the image from the repository root:
 
 ```sh
-docker build -f docker/Dockerfile -t mini-connectivity .
-docker run --rm mini-connectivity --help
+docker build -f docker/Dockerfile -t lmac .
+docker run --rm lmac --help
 ```
 
 ```sh
-docker run --rm --volume "$PWD:$PWD" --workdir "$PWD" mini-connectivity png \
+docker run --rm --volume "$PWD:$PWD" --workdir "$PWD" lmac png \
   --input example/public/geodata/base_resistance_500.asc \
   --output base_resistance_500.png
 ```
@@ -225,9 +225,9 @@ docker run --rm --volume "$PWD:$PWD" --workdir "$PWD" mini-connectivity png \
 From the repository root, build the Wasm builder image and mount the checkout:
 
 ```sh
-docker build -f docker/Dockerfile.wasm -t mini-connectivity-wasm-builder .
+docker build -f docker/Dockerfile.wasm -t lmac-wasm-builder .
 docker run --rm --user "$(id -u):$(id -g)" \
-  -v "$PWD:/workspace" mini-connectivity-wasm-builder
+  -v "$PWD:/workspace" lmac-wasm-builder
 ```
 
 The container runs `make build` and writes the generated files to `pkg/` and
@@ -263,5 +263,5 @@ make test
 The Rust crate here has a few feature flags. 
 
 - `bin`: compiles the main CLI executables. 
-- `developer`: enables the `mini-connectivity-profile` executable.
+- `developer`: enables the `lmac-profile` executable.
 - `instrumentation-profile`: enables solver memory instrumentation in the library.

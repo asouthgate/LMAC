@@ -12,7 +12,7 @@ example data.
 
 ```sh
 make bench
-make build
+make worker-sources
 cd example
 npm ci
 npm run dev
